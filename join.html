@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join my NIYYAH circle</title>
+  <meta name="description" content="You've been invited to a NIYYAH circle: read, memorize and finish the Qur'an together.">
+  <meta property="og:title" content="Join my NIYYAH circle">
+  <meta property="og:description" content="Read, memorize and finish the Qur'an together. Free on the App Store.">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px; color: #3f302c;
+           font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           background: radial-gradient(circle at 16% 8%, rgba(239,195,202,.42), transparent 28%),
+                       linear-gradient(135deg, #fffaf1 0%, #ffefe7 54%, #f8ecd8 100%); }
+    main { width: min(520px, 100%); padding: 28px; border-radius: 32px; background: rgba(255,255,255,.58);
+           border: 1px solid rgba(255,255,255,.75); box-shadow: 0 28px 70px rgba(63,48,44,.14); text-align: center; }
+    .brand { font: 700 22px/1 ui-serif, Georgia, serif; letter-spacing: 3px; }
+    h1 { font: 700 34px/1.1 ui-serif, Georgia, serif; margin: 22px 0 8px; }
+    p { color: rgba(122,88,80,.88); line-height: 1.6; margin: 10px 0; }
+    .code { display: inline-block; margin: 14px 0 6px; padding: 12px 22px; border-radius: 18px; background: #fff;
+            font: 800 30px/1 ui-monospace, Menlo, monospace; letter-spacing: 6px; color: #c36c79; }
+    a.btn { display: block; margin-top: 12px; padding: 16px; border-radius: 999px; text-decoration: none; font-weight: 800; }
+    a.primary { color: #fff; background: linear-gradient(135deg, #d98996, #f3b291); box-shadow: 0 16px 34px rgba(185,107,117,.22); }
+    a.secondary { color: #3f302c; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.8); }
+    ol { text-align: left; color: rgba(122,88,80,.9); line-height: 1.7; padding-left: 22px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">NIYYAH</div>
+    <h1>You're invited to a circle</h1>
+    <p>Read, memorize and finish the Qur'an together. No rankings, just gentle company.</p>
+
+    <div id="withCode" class="hidden">
+      <div>Your invite code</div>
+      <div class="code" id="code"></div>
+      <a class="btn primary" id="open" href="#">Open in NIYYAH</a>
+      <a class="btn secondary" href="https://apps.apple.com/app/id6799808008">Get NIYYAH free on the App Store</a>
+      <ol>
+        <li>Get NIYYAH from the App Store (it's free).</li>
+        <li>Come back and tap <b>Open in NIYYAH</b>, or open Circles, tap Join and enter the code above.</li>
+      </ol>
+    </div>
+
+    <div id="noCode" class="hidden">
+      <p>This invite link is missing its code. Ask your friend to send it again.</p>
+      <a class="btn primary" href="https://apps.apple.com/app/id6799808008">Get NIYYAH free on the App Store</a>
+    </div>
+  </main>
+  <script>
+    // Only letters and numbers, 4 to 10 characters: anything else is ignored.
+    var raw = new URLSearchParams(location.search).get("code") || "";
+    var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length >= 4 && code.length <= 10) {
+      document.getElementById("withCode").classList.remove("hidden");
+      document.getElementById("code").textContent = code;
+      var appLink = "com.nia.reflection://join?code=" + encodeURIComponent(code);
+      document.getElementById("open").setAttribute("href", appLink);
+      // Try to open the app right away; if it isn't installed, the page simply stays here.
+      setTimeout(function () { location.href = appLink; }, 400);
+    } else {
+      document.getElementById("noCode").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
