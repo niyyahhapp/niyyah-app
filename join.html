@@ -29,17 +29,18 @@
 <body>
   <main>
     <div class="brand">NIYYAH</div>
-    <h1>You're invited to a circle</h1>
+    <h1>You're invited to NIYYAH</h1>
     <p>Read, memorize and finish the Qur'an together. No rankings, just gentle company.</p>
+    <p id="refNote" class="hidden">Join through a friend's link and they get closer to their planner. You get NIYYAH free.</p>
 
     <div id="withCode" class="hidden">
-      <div>Your invite code</div>
+      <div id="codeLabel">Your invite code</div>
       <div class="code" id="code"></div>
       <a class="btn primary" id="open" href="#">Open in NIYYAH</a>
       <a class="btn secondary" href="https://apps.apple.com/app/id6799808008">Get NIYYAH free on the App Store</a>
       <ol>
         <li>Get NIYYAH from the App Store (it's free).</li>
-        <li>Come back and tap <b>Open in NIYYAH</b>, or open Circles, tap Join and enter the code above.</li>
+        <li>Come back and tap <b>Open in NIYYAH</b>. If the app does not open, paste the code above into NIYYAH.</li>
       </ol>
     </div>
 
@@ -50,12 +51,20 @@
   </main>
   <script>
     // Only letters and numbers, 4 to 10 characters: anything else is ignored.
-    var raw = new URLSearchParams(location.search).get("code") || "";
+    // ?code= is a circle invite (4 to 10 characters). ?ref= is a friend's referral (6 characters).
+    var params = new URLSearchParams(location.search);
+    var raw = params.get("code") || "";
     var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (code.length >= 4 && code.length <= 10) {
+    var ref = (params.get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var isRef = !(code.length >= 4 && code.length <= 10) && ref.length === 6;
+    if (isRef) { code = ref; }
+    if ((code.length >= 4 && code.length <= 10) || isRef) {
       document.getElementById("withCode").classList.remove("hidden");
       document.getElementById("code").textContent = code;
-      var appLink = "com.nia.reflection://join?code=" + encodeURIComponent(code);
+      if (isRef) { document.getElementById("codeLabel").textContent = "Your friend's code"; document.getElementById("refNote").classList.remove("hidden"); }
+      var appLink = isRef
+        ? "com.nia.reflection://ref?code=" + encodeURIComponent(code)
+        : "com.nia.reflection://join?code=" + encodeURIComponent(code);
       document.getElementById("open").setAttribute("href", appLink);
       // Try to open the app right away; if it isn't installed, the page simply stays here.
       setTimeout(function () { location.href = appLink; }, 400);
